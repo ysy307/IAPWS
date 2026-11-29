@@ -1,7 +1,7 @@
 submodule(module_iapws97) iapws97_saturation_batch
-    use module_iapws_batch
+    use module_iapws_batch, only: IAPWS_BATCH_OK, IAPWS_BATCH_INVALID, IAPWS_BATCH_TILE
     use ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
-    implicit none
+    implicit none (type, external)
 contains
     module pure recursive subroutine calc_saturation_properties_batch_iapws97(self, T_in, rho_vap, rho_liq, &
                                                                               cp_vap, cp_liq, drho_dT_vap, &
@@ -113,53 +113,62 @@ contains
                                                          dlatent_heat_dT=values(1, 14))
                 else if (present(dcp_dT_vap)) then
                     call self%calc_saturation_properties(T_in(j), rho_vap=values(1, 1), rho_liq=values(1, 2), &
-                                                         cp_vap=values(1, 3), cp_liq=values(1, 4), drho_dT_vap=values(1, 5), drho_dT_liq=values(1, 6), &
-                                                         drho_dP_vap=values(1, 7), drho_dP_liq=values(1, 8), density_dT_vap=values(1, 9), &
-                                                         density_dT_liq=values(1, 10), dcp_dT_vap=values(1, 11), latent_heat=values(1, 13), &
+                                                         cp_vap=values(1, 3), cp_liq=values(1, 4), &
+                                                         drho_dT_vap=values(1, 5), drho_dT_liq=values(1, 6), &
+                                                         drho_dP_vap=values(1, 7), drho_dP_liq=values(1, 8), &
+                                                         density_dT_vap=values(1, 9), density_dT_liq=values(1, 10), &
+                                                         dcp_dT_vap=values(1, 11), latent_heat=values(1, 13), &
                                                          dlatent_heat_dT=values(1, 14))
                 else if (present(dcp_dT_liq)) then
                     call self%calc_saturation_properties(T_in(j), rho_vap=values(1, 1), rho_liq=values(1, 2), &
-                                                         cp_vap=values(1, 3), cp_liq=values(1, 4), drho_dT_vap=values(1, 5), drho_dT_liq=values(1, 6), &
-                                                         drho_dP_vap=values(1, 7), drho_dP_liq=values(1, 8), density_dT_vap=values(1, 9), &
-                                                         density_dT_liq=values(1, 10), dcp_dT_liq=values(1, 12), latent_heat=values(1, 13), &
+                                                         cp_vap=values(1, 3), cp_liq=values(1, 4), &
+                                                         drho_dT_vap=values(1, 5), drho_dT_liq=values(1, 6), &
+                                                         drho_dP_vap=values(1, 7), drho_dP_liq=values(1, 8), &
+                                                         density_dT_vap=values(1, 9), density_dT_liq=values(1, 10), &
+                                                         dcp_dT_liq=values(1, 12), latent_heat=values(1, 13), &
                                                          dlatent_heat_dT=values(1, 14))
                 else
                     call self%calc_saturation_properties(T_in(j), rho_vap=values(1, 1), rho_liq=values(1, 2), &
-                                                         cp_vap=values(1, 3), cp_liq=values(1, 4), drho_dT_vap=values(1, 5), drho_dT_liq=values(1, 6), &
-                                                         drho_dP_vap=values(1, 7), drho_dP_liq=values(1, 8), density_dT_vap=values(1, 9), &
-                                                         density_dT_liq=values(1, 10), latent_heat=values(1, 13), dlatent_heat_dT=values(1, 14))
+                                                         cp_vap=values(1, 3), cp_liq=values(1, 4), &
+                                                         drho_dT_vap=values(1, 5), drho_dT_liq=values(1, 6), &
+                                                         drho_dP_vap=values(1, 7), drho_dP_liq=values(1, 8), &
+                                                         density_dT_vap=values(1, 9), density_dT_liq=values(1, 10), &
+                                                         latent_heat=values(1, 13), dlatent_heat_dT=values(1, 14))
                 end if
                 if (present(status)) then
                     if (.not. all(ieee_is_finite(values(1, :2)))) status(j) = IAPWS_BATCH_INVALID
                 end if
                 call store_saturation([j], values, rho_vap, rho_liq, cp_vap, cp_liq, drho_dT_vap, drho_dT_liq, &
-                                      drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, latent_heat, &
-                                      dlatent_heat_dT)
+                                      drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
+                                      latent_heat, dlatent_heat_dT)
                 cycle
             end if
             count = count + 1; indices(count) = j
             if (count == IAPWS_BATCH_TILE) then
                 call saturation_low(self, indices, T_in, rho_vap, rho_liq, cp_vap, cp_liq, drho_dT_vap, &
-                                    drho_dT_liq, drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
-                                    latent_heat, dlatent_heat_dT)
+                                    drho_dT_liq, drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, &
+                                    dcp_dT_vap, dcp_dT_liq, latent_heat, dlatent_heat_dT)
                 count = 0
             end if
         end do
         if (count > 0) call saturation_low(self, indices(:count), T_in, rho_vap, rho_liq, cp_vap, cp_liq, &
-                                           drho_dT_vap, drho_dT_liq, drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, &
-                                           dcp_dT_liq, latent_heat, dlatent_heat_dT)
+                                           drho_dT_vap, drho_dT_liq, drho_dP_vap, drho_dP_liq, &
+                                           density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
+                                           latent_heat, dlatent_heat_dT)
     end subroutine
 
-    pure recursive subroutine saturation_low(self, indices, T_in, rho_vap, rho_liq, cp_vap, cp_liq, drho_dT_vap, &
-                                             drho_dT_liq, drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
+    pure recursive subroutine saturation_low(self, indices, T_in, rho_vap, rho_liq, cp_vap, cp_liq, &
+                                             drho_dT_vap, drho_dT_liq, drho_dP_vap, drho_dP_liq, &
+                                             density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
                                              latent_heat, dlatent_heat_dT)
         implicit none
         class(type_iapws97), intent(in) :: self
         integer, intent(in) :: indices(:)
         real(real64), intent(in) :: T_in(:)
-        real(real64), intent(inout), optional :: rho_vap(:), rho_liq(:), cp_vap(:), cp_liq(:), drho_dT_vap(:), &
-                                                 drho_dT_liq(:), drho_dP_vap(:), drho_dP_liq(:), density_dT_vap(:), density_dT_liq(:), &
-                                                 dcp_dT_vap(:), dcp_dT_liq(:), latent_heat(:), dlatent_heat_dT(:)
+        real(real64), intent(inout), optional :: rho_vap(:), rho_liq(:), cp_vap(:), cp_liq(:), &
+                                                 drho_dT_vap(:), drho_dT_liq(:), drho_dP_vap(:), drho_dP_liq(:), &
+                                                 density_dT_vap(:), density_dT_liq(:), dcp_dT_vap(:), dcp_dT_liq(:), &
+                                                 latent_heat(:), dlatent_heat_dT(:)
         real(real64) :: t(IAPWS_BATCH_TILE), pressure(IAPWS_BATCH_TILE), slope(IAPWS_BATCH_TILE)
         real(real64) :: gv(IAPWS_BATCH_TILE, 6), gl(IAPWS_BATCH_TILE, 6), values(IAPWS_BATCH_TILE, 14)
         real(real64) :: hv, hl, hpv, hpl, ct, cp_pressure
@@ -203,15 +212,17 @@ contains
                               dlatent_heat_dT)
     end subroutine
 
-    pure recursive subroutine store_saturation(indices, values, rho_vap, rho_liq, cp_vap, cp_liq, drho_dT_vap, &
-                                               drho_dT_liq, drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
+    pure recursive subroutine store_saturation(indices, values, rho_vap, rho_liq, cp_vap, cp_liq, &
+                                               drho_dT_vap, drho_dT_liq, drho_dP_vap, drho_dP_liq, &
+                                               density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
                                                latent_heat, dlatent_heat_dT)
         implicit none
         integer, intent(in) :: indices(:)
         real(real64), intent(in) :: values(:, :)
-        real(real64), intent(inout), optional :: rho_vap(:), rho_liq(:), cp_vap(:), cp_liq(:), drho_dT_vap(:), &
-                                                 drho_dT_liq(:), drho_dP_vap(:), drho_dP_liq(:), density_dT_vap(:), density_dT_liq(:), &
-                                                 dcp_dT_vap(:), dcp_dT_liq(:), latent_heat(:), dlatent_heat_dT(:)
+        real(real64), intent(inout), optional :: rho_vap(:), rho_liq(:), cp_vap(:), cp_liq(:), &
+                                                 drho_dT_vap(:), drho_dT_liq(:), drho_dP_vap(:), drho_dP_liq(:), &
+                                                 density_dT_vap(:), density_dT_liq(:), dcp_dT_vap(:), dcp_dT_liq(:), &
+                                                 latent_heat(:), dlatent_heat_dT(:)
         integer :: j
         if (present(rho_vap)) then
             do j = 1, size(indices)

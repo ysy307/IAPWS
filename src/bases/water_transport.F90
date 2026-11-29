@@ -1,7 +1,7 @@
 module module_water_transport
     use, intrinsic :: iso_fortran_env, only: real64
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
-    implicit none
+    implicit none (type, external)
     private
     public :: viscosity, thermal_conductivity, surface_tension, industrial_reference_slope
 

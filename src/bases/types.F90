@@ -1,5 +1,5 @@
 submodule(module_iapws) iapws_types
-    implicit none
+    implicit none (type, external)
 contains
     module pure elemental subroutine reset_iapws_helmholtz_property(self)
         implicit none

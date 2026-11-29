@@ -1,5 +1,5 @@
 submodule(module_iapws) iapws_property_helmholtz
-    implicit none
+    implicit none (type, external)
 contains
 
     module pure elemental subroutine calc_properties_helmholtz(self, T_in, rho_in, property)

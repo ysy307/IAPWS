@@ -1,7 +1,7 @@
 module module_iapws97_volume
     use, intrinsic :: iso_fortran_env, only: real64
     use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
-    implicit none
+    implicit none (type, external)
     private
     public :: volume_region3
 

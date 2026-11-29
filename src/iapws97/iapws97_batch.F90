@@ -1,7 +1,8 @@
 submodule(module_iapws97) iapws97_batch
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
-    use module_iapws_batch
-    implicit none
+    use module_iapws_batch, only: IAPWS_BATCH_OK, IAPWS_BATCH_INVALID, IAPWS_BATCH_TILE, &
+                                 batch_check_shapes, batch_invalid, batch_gibbs_outputs, batch_values_outputs
+    implicit none (type, external)
 contains
     module pure recursive subroutine calc_properties_batch_iapws97(self, T_in, P_in, rho, drho_dT, drho_dP, cp, cv, w, u, &
                                                                    s, h, nu, p, status, region_id)
@@ -55,7 +56,8 @@ contains
         end do
     end subroutine
 
-    pure recursive subroutine evaluate_region(self, region, indices, T_in, P_in, rho, drho_dT, drho_dP, cp, cv, w, u, s, h, nu, p, status)
+    pure recursive subroutine evaluate_region(self, region, indices, T_in, P_in, rho, drho_dT, drho_dP, &
+                                              cp, cv, w, u, s, h, nu, p, status)
         implicit none
         class(type_iapws97), intent(in) :: self
         integer, intent(in) :: region, indices(:)

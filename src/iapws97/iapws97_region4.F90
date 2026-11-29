@@ -1,5 +1,5 @@
 submodule(module_iapws97) iapws97_region4
-    implicit none
+    implicit none (type, external)
     !------------------------------------------------------------------------------------------
     ! Region4: Saturation curve between liquid and vapor (IAPWS-IF97)
     !------------------------------------------------------------------------------------------

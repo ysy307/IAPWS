@@ -1,7 +1,7 @@
 submodule(module_iapws95) iapws95_base
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
     use module_water_phase_boundaries, only: sublimation_pressure
-    implicit none
+    implicit none (type, external)
 
     ! Pre-computed exponent range bounds for residual power tables
     ! delta: d1 max=4, d2 max=15, d3 max=3, c2 max=6 => overall max=15

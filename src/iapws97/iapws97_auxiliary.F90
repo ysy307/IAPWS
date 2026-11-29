@@ -1,5 +1,5 @@
 submodule(module_iapws97) iapws97_auxiliary
-    implicit none
+    implicit none (type, external)
     real(real64), parameter :: nb23(5) = [ &
                                0.34805185628969d3, &
                                -0.11671859879975d1, &

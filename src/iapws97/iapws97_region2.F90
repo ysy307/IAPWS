@@ -1,5 +1,5 @@
 submodule(module_iapws97) iapws97_region2
-    implicit none
+    implicit none (type, external)
     !------------------------------------------------------------------------------------------
     ! Region2: Superheated Steam (IAPWS-IF97)
     !------------------------------------------------------------------------------------------

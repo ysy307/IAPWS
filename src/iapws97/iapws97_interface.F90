@@ -1,12 +1,14 @@
 module module_iapws97
-    use, intrinsic :: iso_fortran_env
-    use :: module_iapws
-    implicit none
+    use, intrinsic :: iso_fortran_env, only: int32, real64
+    use :: module_iapws, only: abst_iapws_gibbs, abst_iapws_helmholtz, &
+                              type_iapws_gibbs_coefficient, type_iapws_helmholtz_property, type_iapws_property
+    implicit none (type, external)
     private
 
     public :: type_iapws97
 
     type :: type_iapws97_auxiliary
+        private
         real(real64) :: T_star
         real(real64) :: p_star
         logical :: is_initialized = .false.
@@ -203,6 +205,7 @@ module module_iapws97
     end interface
 
     type :: type_iapws97_region4
+        private
         real(real64) :: T_star
         real(real64) :: p_star
         logical :: is_initialized = .false.
@@ -388,15 +391,17 @@ module module_iapws97
             real(real64), intent(in) :: p
         end function saturation_temperature_iapws97
 
-        module pure elemental subroutine calc_saturation_properties_iapws97(self, T_in, rho_vap, rho_liq, cp_vap, &
-                                                                            cp_liq, drho_dT_vap, drho_dT_liq, drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, &
-                                                                            dcp_dT_liq, latent_heat, dlatent_heat_dT)
+        module pure elemental subroutine calc_saturation_properties_iapws97(self, T_in, rho_vap, rho_liq, &
+                                                                            cp_vap, cp_liq, drho_dT_vap, drho_dT_liq, &
+                                                                            drho_dP_vap, drho_dP_liq, density_dT_vap, &
+                                                                            density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
+                                                                            latent_heat, dlatent_heat_dT)
             implicit none
             class(type_iapws97), intent(in) :: self
             real(real64), intent(in) :: T_in
             real(real64), intent(out), optional :: rho_vap, rho_liq, cp_vap, cp_liq, drho_dT_vap, drho_dT_liq, &
-                                                   drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, latent_heat, &
-                                                   dlatent_heat_dT
+                                                   drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, &
+                                                   dcp_dT_vap, dcp_dT_liq, latent_heat, dlatent_heat_dT
         end subroutine
 
         module pure elemental subroutine calc_cp_derivatives_iapws97(self, T_in, p_in, dcp_dT, dcp_dp)
@@ -629,14 +634,17 @@ module module_iapws97
 
     interface
         module pure recursive subroutine calc_saturation_properties_batch_iapws97(self, T_in, rho_vap, rho_liq, &
-                                                                                  cp_vap, cp_liq, drho_dT_vap, drho_dT_liq, drho_dP_vap, drho_dP_liq, density_dT_vap, &
-                                                                                  density_dT_liq, dcp_dT_vap, dcp_dT_liq, latent_heat, dlatent_heat_dT, status)
+                                                                                  cp_vap, cp_liq, drho_dT_vap, drho_dT_liq, &
+                                                                                  drho_dP_vap, drho_dP_liq, density_dT_vap, &
+                                                                                  density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
+                                                                                  latent_heat, dlatent_heat_dT, status)
             implicit none
             class(type_iapws97), intent(in) :: self
             real(real64), intent(in) :: T_in(:)
-            real(real64), intent(out), optional :: rho_vap(:), rho_liq(:), cp_vap(:), cp_liq(:), drho_dT_vap(:), &
-                                                   drho_dT_liq(:), drho_dP_vap(:), drho_dP_liq(:), density_dT_vap(:), density_dT_liq(:), &
-                                                   dcp_dT_vap(:), dcp_dT_liq(:), latent_heat(:), dlatent_heat_dT(:)
+            real(real64), intent(out), optional :: rho_vap(:), rho_liq(:), cp_vap(:), cp_liq(:), &
+                                                   drho_dT_vap(:), drho_dT_liq(:), drho_dP_vap(:), drho_dP_liq(:), &
+                                                   density_dT_vap(:), density_dT_liq(:), dcp_dT_vap(:), dcp_dT_liq(:), &
+                                                   latent_heat(:), dlatent_heat_dT(:)
             integer, intent(out), optional :: status(:)
         end subroutine
     end interface

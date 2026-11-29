@@ -1,6 +1,6 @@
 submodule(module_iapws06_iceIh) iapws06_iceIh_base
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
-    implicit none
+    implicit none (type, external)
 
     !---------------------------------------------------------------------------
     ! Constants for IAPWS-06 Ice Ih

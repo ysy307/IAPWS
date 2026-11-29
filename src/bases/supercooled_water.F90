@@ -2,7 +2,7 @@ module module_supercooled_water
     use, intrinsic :: iso_fortran_env, only: real64
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
     use module_iapws, only: type_iapws_property
-    implicit none
+    implicit none (type, external)
     private
     public :: in_supercooled_domain, evaluate_supercooled
 

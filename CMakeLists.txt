@@ -3,6 +3,25 @@ project(IAPWS LANGUAGES Fortran VERSION 1.0.0)
 
 enable_testing()
 
+option(IAPWS_ENABLE_FORTRAN_CHECK
+    "Run FortranCheck before compiling IAPWS" ON
+)
+
+if(IAPWS_ENABLE_FORTRAN_CHECK)
+    include("/usr/local/share/fortran-check/cmake/FortranCheck.cmake")
+
+    find_program(FORTITUDE_EXECUTABLE
+        NAMES fortitude
+        REQUIRED
+    )
+
+    fortran_check_enable(
+        PROFILE generic
+        CONFIG "${CMAKE_CURRENT_SOURCE_DIR}/fortran-check.toml"
+        FORTITUDE "${FORTITUDE_EXECUTABLE}"
+    )
+endif()
+
 # ---------------------------------------------------------
 # Build Output Configuration
 # ---------------------------------------------------------
@@ -47,6 +66,10 @@ add_library(IAPWS::IAPWS ALIAS iapws)
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test")
     add_subdirectory(test)
+endif()
+
+if(IAPWS_ENABLE_FORTRAN_CHECK)
+    fortran_check_add_target()
 endif()
 
 # ---------------------------------------------------------

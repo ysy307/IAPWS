@@ -1,5 +1,5 @@
 submodule(module_iapws97) iapws97_region1
-    implicit none
+    implicit none (type, external)
     !------------------------------------------------------------------------------------------
     ! Region1: Saturated liquid water (IAPWS-IF97)
     !------------------------------------------------------------------------------------------

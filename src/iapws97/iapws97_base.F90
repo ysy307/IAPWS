@@ -2,7 +2,7 @@ submodule(module_iapws97) iapws97_base
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
     use module_iapws97_backward, only: backward_temperature
     use module_iapws97_volume, only: volume_region3
-    implicit none
+    implicit none (type, external)
     !> Invalid region identifier
     integer(int32), parameter :: IAPWS97_INVALID = -1
     !> Region 1 (Liquid water) identifier
@@ -146,15 +146,17 @@ contains
 
     !> Batched saturation values and derivatives. density_dT is the total
     !> derivative along saturation; drho_dT and drho_dP are partials.
-    module pure elemental subroutine calc_saturation_properties_iapws97(self, T_in, rho_vap, rho_liq, cp_vap, &
-                                                                        cp_liq, drho_dT_vap, drho_dT_liq, drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, &
-                                                                        dcp_dT_liq, latent_heat, dlatent_heat_dT)
+    module pure elemental subroutine calc_saturation_properties_iapws97(self, T_in, rho_vap, rho_liq, &
+                                                                        cp_vap, cp_liq, drho_dT_vap, drho_dT_liq, &
+                                                                        drho_dP_vap, drho_dP_liq, density_dT_vap, &
+                                                                        density_dT_liq, dcp_dT_vap, dcp_dT_liq, &
+                                                                        latent_heat, dlatent_heat_dT)
         implicit none
         class(type_iapws97), intent(in) :: self
         real(real64), intent(in) :: T_in
         real(real64), intent(out), optional :: rho_vap, rho_liq, cp_vap, cp_liq, drho_dT_vap, drho_dT_liq, &
-                                               drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, dcp_dT_vap, dcp_dT_liq, latent_heat, &
-                                               dlatent_heat_dT
+                                               drho_dP_vap, drho_dP_liq, density_dT_vap, density_dT_liq, &
+                                               dcp_dT_vap, dcp_dT_liq, latent_heat, dlatent_heat_dT
         type(saturation_phase) :: vap, liq
         real(real64) :: slope
         ! Only heat-capacity derivatives require third-order EOS terms.

@@ -167,4 +167,5 @@
     "python.analysis.include": [
         "scripts/*"
     ],
+    "python-envs.defaultEnvManager": "ms-python.python:system",
 }

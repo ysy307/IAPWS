@@ -1,35 +1,33 @@
 {
-    "name": "IAPWS",
-    "dockerFile": "Dockerfile",
-    "build": {
-        "args": {
-            "USERNAME": "devuser"
-        }
-    },
-    "mounts": [
-        "source=${localEnv:USERPROFILE}/.gitconfig,target=/home/devuser/.gitconfig,type=bind,consistency=cached"
-    ],
-    "runArgs": [
-        "--hostname=iapws-dev",
-        "--cap-add=SYS_PTRACE",
-        "-v",
-        "/sys/kernel/debug:/sys/kernel/debug"
-    ],
-    "remoteUser": "devuser",
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "MS-CEINTL.vscode-language-pack-ja",
-                "ms-vscode.cpptools",
-                "ms-azuretools.vscode-docker",
-                "fortran-lang.linter-gfortran",
-                "PKief.material-icon-theme",
-                "ms-python.python",
-                "tamasfe.even-better-toml",
-                "ritwickdey.LiveServer",
-                "ms-vscode.cmake-tools"
-            ]
-        }
-    },
-    "postCreateCommand": "sudo chown -R devuser:devuser /workspaces"
+    "name":  "IAPWS",
+    "mounts":  [
+                   "source=iapws-build-vol,target=/workspaces/IAPWS/CMakeBuild,type=volume,volume-nocopy",
+                   "source=C:/Research/IAPWS,target=/research/IAPWS,type=bind"
+               ],
+    "runArgs":  [
+                    "--hostname=iapws-dev",
+                    "--cap-add=SYS_PTRACE",
+                    "-v",
+                    "/sys/kernel/debug:/sys/kernel/debug"
+                ],
+    "remoteUser":  "devuser",
+    "customizations":  {
+                           "vscode":  {
+                                          "extensions":  [
+                                                             "MS-CEINTL.vscode-language-pack-ja",
+                                                             "ms-vscode.cpptools",
+                                                             "ms-azuretools.vscode-docker",
+                                                             "fortran-lang.linter-gfortran",
+                                                             "PKief.material-icon-theme",
+                                                             "ms-python.python",
+                                                             "tamasfe.even-better-toml",
+                                                             "ritwickdey.LiveServer",
+                                                             "ms-vscode.cmake-tools"
+                                                         ]
+                                      }
+                       },
+    "image":  "scientific-dev:0.2.0",
+    "workspaceFolder":  "/workspaces/IAPWS",
+    "workspaceMount":  "source=${localWorkspaceFolder},target=/workspaces/IAPWS,type=bind",
+    "postCreateCommand":  "sudo chown devuser:devuser /workspaces/IAPWS/CMakeBuild"
 }

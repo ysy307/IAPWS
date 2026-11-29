@@ -1,7 +1,7 @@
 module module_water_phase_boundaries
     use, intrinsic :: iso_fortran_env, only: real64
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
-    implicit none
+    implicit none (type, external)
     private
     public :: melting_pressure, sublimation_pressure, ice_ih_melting_slope, sublimation_slope
 

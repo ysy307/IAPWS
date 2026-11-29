@@ -1,5 +1,5 @@
 submodule(module_iapws97) iapws97_region5
-    implicit none
+    implicit none (type, external)
     !------------------------------------------------------------------------------------------
     ! Region5: High temperature region (IAPWS-IF97)
     !------------------------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 submodule(module_iapws) property_gibbs
-    implicit none
+    implicit none (type, external)
 
 contains
     module pure elemental subroutine calc_properties_gibbs(self, T_in, P_in, property)

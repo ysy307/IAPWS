@@ -1,7 +1,7 @@
 module module_iapws06_iceIh
     use, intrinsic :: iso_fortran_env
     use :: module_iapws
-    implicit none
+    implicit none (type, external)
 
     type, extends(abst_iapws_gibbs) :: type_iapws06
         private

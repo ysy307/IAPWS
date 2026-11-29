@@ -1,7 +1,7 @@
 module module_iapws_batch
     use iso_fortran_env, only: real64
     use ieee_arithmetic, only: ieee_value, ieee_quiet_nan
-    implicit none
+    implicit none (type, external)
     private
 #ifndef IAPWS_BATCH_TILE_SIZE
 #define IAPWS_BATCH_TILE_SIZE 32

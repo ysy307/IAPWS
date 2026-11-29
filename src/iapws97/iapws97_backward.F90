@@ -1,7 +1,7 @@
 module module_iapws97_backward
     use, intrinsic :: iso_fortran_env, only: real64
     use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan, ieee_is_finite
-    implicit none
+    implicit none (type, external)
     private
     public :: backward_temperature, polynomial
 

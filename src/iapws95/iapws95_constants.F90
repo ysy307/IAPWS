@@ -1,6 +1,6 @@
 module iapws95_constants
     use, intrinsic :: iso_fortran_env, only: int32, real64
-    implicit none
+    implicit none (type, external)
     private
 
     !> Critical temperature [K]

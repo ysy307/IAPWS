@@ -1,6 +1,6 @@
 submodule(module_iapws97) iapws97_region3
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
-    implicit none
+    implicit none (type, external)
     integer(int32), parameter :: N3_terms = 40
     integer(int32), parameter :: I_r3(2:N3_terms) = [ &
                                  0, 0, 0, 0, 0, 0, 0, 1, 1, &
